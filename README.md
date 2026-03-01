@@ -1,62 +1,45 @@
 # 🍿 Movie Review Intelligence Platform
 
-An interactive, GPU-accelerated Natural Language Processing (NLP) web application that performs real-time sentiment analysis on movie reviews. 
-
+An interactive, GPU-accelerated Natural Language Processing (NLP) application that performs real-time sentiment analysis using the state-of-the-art **RoBERTa** model.
 
 
 ## 🚀 Overview
-This project leverages state-of-the-art Hugging Face Transformer models to instantly classify movie reviews as **POSITIVE** or **NEGATIVE**. It includes a user-friendly frontend built with Streamlit and a set of backend benchmarking scripts designed to process massive datasets (like the 50,000-row IMDB dataset) using GPU acceleration and batched inference.
+This project leverages the `cardiffnlp/twitter-roberta-base-sentiment-latest` model to classify movie reviews into three categories: **Positive**, **Neutral**, and **Negative**. Unlike standard models, this implementation is optimized for nuance and context, capable of detecting subtle sentiments and sarcasm.
 
-## ✨ Features
-* **Real-Time Web Interface:** A sleek, interactive UI built with Streamlit for on-the-fly sentiment analysis.
-* **GPU-Accelerated Inference:** Configured with PyTorch and CUDA to utilize NVIDIA GPUs (e.g., RTX 3050 Ti) for lightning-fast text processing, completely bypassing CPU bottlenecks.
-* **High-Volume Benchmarking:** Includes custom Python scripts utilizing `batch_size` processing to evaluate thousands of reviews simultaneously without crashing system memory.
-* **State-of-the-Art NLP:** Powered by Hugging Face's `pipeline` architecture for robust, context-aware text classification (capable of detecting complex language structures like sarcasm).
+## ✨ Key Features
+* **Advanced NLP Engine:** Powered by RoBERTa, providing higher accuracy and 3-way sentiment classification (Positive/Neutral/Negative).
+* **Hardware Optimized:** Seamlessly detects and utilizes local GPU acceleration (via PyTorch/CUDA) to ensure near-instant inference.
+* **Interactive Web App:** A responsive UI built with **Streamlit** for real-time user testing.
+* **Scalable Benchmarking:** Includes high-performance scripts designed to process the 50,000-row IMDB dataset using batch-processing techniques to maximize VRAM efficiency.
 
 ## 🛠️ Technology Stack
-* **Language:** Python
-* **Frontend:** Streamlit
-* **Machine Learning:** Hugging Face Transformers, PyTorch (CUDA 12.6)
-* **Data Manipulation:** Pandas
-* **Metrics:** scikit-learn
+* **Language:** Python 3.x
+* **AI Framework:** Hugging Face Transformers
+* **Deep Learning:** PyTorch (with CUDA support)
+* **Web Framework:** Streamlit
+* **Data Science:** Pandas, Scikit-learn
 
 ## 💻 Installation & Setup
 
-**1. Clone the repository:**
-bash
-git clone [https://github.com/hvsnegi/movie-review-ai.git](https://github.com/hvsnegi/movie-review-ai.git)
-cd movie-review-ai
-
-
-**2. Create and activate a virtual environment:**
+1. **Clone the repository:**
+   bash
+   git clone [https://github.com/hvsnegi/movie-review-ai.git](https://github.com/hvsnegi/movie-review-ai.git)
+   cd movie-review-ai
+2. **Set up Virtual Environment:**
 
 Bash
 python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On Mac/Linux:
-source venv/bin/activate
+.\venv\Scripts\activate  # Windows
 
-
-3. Install standard dependencies:
+3. **Install Dependencies: **
 
 Bash
 pip install -r requirements.txt
+pip install torch --index-url [https://download.pytorch.org/whl/cu126](https://download.pytorch.org/whl/cu126)
 
-
-4. Install PyTorch with CUDA support (Crucial for GPU Acceleration):
-
-Bash
-pip install torch torchvision --index-url "[https://download.pytorch.org/whl/cu126](https://download.pytorch.org/whl/cu126)"
-
-🎮 Usage
-To launch the interactive web app:
-
-Bash
+🎮 How to Run
+Launch the Web Interface:
 streamlit run app.py
 
-To run the high-performance benchmark test on a dataset:
 
-Bash
-python benchmark.py
-(Note: To run the benchmark, ensure you have the imdb_dataset.csv saved in your root directory).
+   
